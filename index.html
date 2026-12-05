@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Photo Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Khmer:wght@400;700&family=Oswald:wght@500&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20">
+</head>
+<body>
+<!-- Text marked data-i18n… is filled in from js/i18n.js in the chosen language (ខ្មែរ, English, Français, 中文) -->
+<main id="welcome"><div>
+<select class="lang" id="langw"></select>
+<div id="frames" aria-hidden="true"></div>
+<h1 lang="km">សូមស្វាគមន៍</h1>
+<h2 data-i18n="welcomeH2">Welcome to Khmer Gallery</h2>
+<p data-i18n="welcomeP">Walk through a curved 3D gallery of your photos. Add them, crop them and hang them on the walls.</p>
+<button id="enter" data-i18n="enter">Enter the gallery →</button>
+</div><p class="copy">© Khmer Gallery</p></main>
+<header><b role="button" tabindex="0" id="home" data-i18n="brand">Photo Collection</b><button data-view="gallery" data-i18n="navGallery">Gallery</button><button data-view="info" data-i18n="navAbout">About</button><button data-view="videos" data-i18n="navVideos">Videos</button><button id="searchbtn" data-i18n-aria="ariaSearch" aria-label="Search your photos"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 10.5 15 15" stroke="currentColor" stroke-width="2"/></svg><span data-i18n="search">Search</span></button><button id="add" class="pill" data-i18n-aria="addPhoto" aria-label="Add photo">+<span data-i18n="addPhoto">Add photo</span></button><select class="lang" id="lang"></select></header>
+<canvas id="gl" data-i18n-aria="canvasAria" aria-label="Curved 3D gallery of your photos. Use arrow keys to walk, or open List to browse."></canvas>
+<div class="toggle"><button data-view="gallery" aria-pressed="true" data-i18n="navGallery">Gallery</button><button data-view="list" aria-pressed="false" data-i18n="list">List</button></div>
+<div id="walk">
+<div class="caption"><div data-i18n="walkPast">You are walking past</div><h1 data-i18n="captionTitle">វិចិត្រសាលខ្មែរ · Khmer Gallery</h1><button data-view="list" data-i18n="enterCollection">Enter the collection →</button></div>
+<div class="hint" data-i18n-html="hint">Scroll or drag to walk<br>Click a poster to look closer</div>
+<div class="arrows"><button id="back" data-i18n-aria="walkBack" aria-label="Walk back">←</button><button id="fwd" data-i18n-aria="walkFwd" aria-label="Walk forward">→</button></div>
+</div>
+<section id="list" hidden><form id="search" role="search"><input id="q" type="search" data-i18n-ph="searchPh" data-i18n-aria="searchAria" placeholder="Search your photos · ស្វែងរក" aria-label="Search your photos by name or era" autocomplete="off"><span id="count" aria-live="polite"></span></form><div id="tools"><span class="addn" id="addn"><input type="number" id="ncards" min="1" max="100" value="10" data-i18n-aria="ncardsAria" aria-label="How many empty cards"><button class="pill" id="addempty" data-i18n="emptyCards">+ Empty cards</button></span><label class="pill" id="bulk" tabindex="-1" data-i18n-title="uploadTitle" title="Hold Ctrl (or Shift) to pick many photos, or Ctrl+A for all"><span data-i18n="uploadMany">Upload many photos</span><input type="file" id="bulkfile" accept="image/*" multiple></label><button class="pill" id="selbtn">Select</button><button class="pill" id="selall" hidden>Select all</button><button class="pill danger" id="seldel" hidden>Delete selected</button><button class="pill danger" id="delall" hidden>Delete all</button><button class="pill" id="restore" hidden>Restore deleted photos</button><span id="selinfo" aria-live="polite"></span></div><div class="grid"></div><div id="none" hidden><p></p><button class="pill" id="addfound">+ Add this photo</button></div><p class="copy">© Khmer Gallery</p></section>
+<section id="info" hidden><div><h2 data-i18n="aboutH2">About Khmer Gallery</h2><p data-i18n="aboutP1"></p><p style="margin-top:12px" data-i18n="aboutP2"></p><h2 style="margin-top:24px" data-i18n="aboutH2b">Add your own</h2><p data-i18n-html="aboutP3"></p><p class="copy">© Khmer Gallery</p></div></section>
+<section id="videos" hidden><div class="vwrap">
+<div class="vhead"><h2 data-i18n="videosH2">Videos · វីដេអូ</h2><button class="pill dark" id="recbtn" data-i18n="recScreen">● Record screen</button></div>
+<p class="vnote" data-i18n-html="vnote"></p>
+<p id="vinfo" aria-live="polite"></p>
+<div class="vgrid" id="vgrid"></div>
+<p id="vnone" hidden data-i18n-html="vnone"></p>
+<p class="copy">© Khmer Gallery</p>
+</div></section>
+<div id="focus" hidden aria-live="polite"><h3></h3><div id="era"></div><button id="prev" data-i18n="prev">← Previous</button><button id="leave" data-i18n="leave">Back to walking</button><button id="edit" data-i18n="editPhoto">Edit / photo</button><button id="next" data-i18n="next">Next →</button></div>
+<dialog id="editor"><form id="edform">
+<h2 id="edtitle">Add your photo</h2>
+<div class="photo"><div id="crop" hidden><canvas id="cropcv" width="340" height="440" tabindex="0" data-i18n-aria="cropAria" aria-label="Crop the photo"></canvas><div class="cropctl"><label><span data-i18n="zoom">Zoom</span> <input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label><button type="button" id="cropfit" data-i18n="fit">Fit</button></div><span class="crophint" data-i18n="cropHint">Drag to move · scroll or slide to zoom</span></div><img id="edpreview" data-i18n-alt="previewAlt" alt="Photo preview" hidden><label class="pick"><span>Choose a photo</span><input type="file" id="edfile" accept="image/*"></label></div>
+<div class="urlrow"><input id="edurl" type="url" inputmode="url" data-i18n-ph="urlPh" data-i18n-aria="urlAria" placeholder="…or paste a photo link: https://…" aria-label="Photo link from the internet" autocomplete="off"><button type="button" id="edurlbtn" data-i18n="useLink">Use link</button></div>
+<label><span data-i18n="nameEn">Name in English</span><input id="edt" required maxlength="60" autocomplete="off"></label>
+<label><span data-i18n="nameKm">Name in Khmer</span><input id="edkm" lang="km" required maxlength="60" autocomplete="off"></label>
+<label><span data-i18n="era">Era</span><select id="edera"></select></label>
+<p id="edmsg" role="alert"></p>
+<div class="edbtns"><button type="button" id="edremove" data-i18n="del">Delete</button><button type="button" id="edreset" data-i18n="reset">Reset</button><span class="grow"></span><button type="button" id="edcancel" data-i18n="cancel">Cancel</button><button id="edsave">Save</button><button id="edagain" data-i18n="saveAgain">Save &amp; add another</button></div>
+</form></dialog>
+<div id="recbar" hidden role="status"><span class="dot"></span><span id="rectime">REC 0:00</span><button id="recstop" data-i18n="stop">■ Stop</button></div>
+<script src="js/i18n.js?v=20"></script>
+<script src="js/artworks.js?v=20"></script>
+<script src="js/main.js?v=20"></script>
+</body>
+</html>
